@@ -1,6 +1,6 @@
 # CelsianJS server starter
 
-A small standalone JSON API using the published `celsian@0.6.5` package. No database, authentication, persistence, or paid service is provisioned by this template.
+A small standalone JSON API using the published `celsian@0.6.8` package. No database, authentication, persistence, or paid service is provisioned by this template.
 
 ## Run locally
 
