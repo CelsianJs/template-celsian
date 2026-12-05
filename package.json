@@ -12,7 +12,7 @@
     "test": "npm run build && node --test test/*.test.mjs"
   },
   "dependencies": {
-    "celsian": "0.6.8"
+    "celsian": "0.7.0"
   },
   "devDependencies": {
     "@types/node": "22.19.0",
