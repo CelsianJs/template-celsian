@@ -3,16 +3,16 @@
 ## Released dependencies
 
 - Node 22; `.nvmrc` records the local verification version, 22.23.3.
-- Runtime: exact `celsian@0.6.8`, installed from npm, not a local workspace link.
+- Runtime: exact `celsian@0.7.0`, installed from npm, not a local workspace link.
 - Build-only: exact TypeScript 5.9.3 and Node types 22.19.0.
 - `package-lock.json` records package tarball URLs and integrity hashes; use `npm ci` for reproducible installs. Build requires dev dependencies, so do not install with `--omit=dev` before compiling.
 
-The npm release declares `@celsian/core@0.6.8` and `@celsian/schema@0.6.8` dependencies. Its umbrella exports `createApp` and async `serve`; `createServer` and `.listen()` are not this API. `serve()` returns `{ close(): Promise<void> }`, owns signal handling, and reports the actual bound address through `onReady`. The template uses these published APIs directly.
+The npm release declares `@celsian/core@0.7.0` and `@celsian/schema@0.7.0` dependencies. Its umbrella exports `createApp` and async `serve`; `createServer` and `.listen()` are not this API. `serve()` returns `{ close(): Promise<void> }`, owns signal handling, and reports the actual bound address through `onReady`. The template uses these published APIs directly.
 
 To inspect the registry and installed artifact:
 
 ```sh
-npm view celsian@0.6.8 version dependencies dist.integrity --json
+npm view celsian@0.7.0 version dependencies dist.integrity --json
 npm ls celsian @celsian/core @celsian/schema typescript @types/node
 ```
 
