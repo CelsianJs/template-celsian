@@ -1,21 +1,12 @@
-import { createApp } from "celsian";
+import { createApp } from 'celsian';
+import { home } from './home.js';
 
-export function createServerApp() {
-  const app = createApp({ bodyLimit: 8 * 1024 });
+export const app = createApp();
 
-  app.addHook("onRequest", (_request, reply) => {
-    reply.header("cache-control", "no-store");
-  });
+app.get('/', (_req, reply) => reply.html(home));
 
-  app.get("/", (_request, reply) => reply.json({ message: "Hello from CelsianJS!" }));
-  app.get("/health", (_request, reply) => reply.json({ status: "ok" }));
-  app.post("/echo", (request, reply) => reply.json({ data: request.parsedBody ?? null }));
-  app.setNotFoundHandler((_request, reply) => reply.status(404).json({ error: "Not Found" }));
+app.get('/hello/:name', (req, reply) => reply.json({ message: `Hello, ${req.params.name}!` }));
 
-  return app;
-}
+app.post('/echo', (req, reply) => reply.json({ youSent: req.parsedBody }));
 
-// The app as a value, for hosts that call `app.handle(request)` themselves
-// instead of running src/index.ts, which binds a port. Vura deploys it this
-// way as one scale-to-zero Function.
-export const app = createServerApp();
+app.get('/health', (_req, reply) => reply.json({ status: 'ok' }));
