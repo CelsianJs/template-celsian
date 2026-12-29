@@ -1,6 +1,8 @@
-node_modules
-dist
+node_modules/
+dist/
+.vura/
+*.log
+.DS_Store
 .env
 .env.*
 !.env.example
-.vura/
